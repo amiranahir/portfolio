@@ -619,6 +619,15 @@ form .btn{justify-self:start}
 .scroll svg{width:20px;height:20px;fill:none;stroke:var(--mag);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @keyframes sfloat{0%,100%{translate:0 0}50%{translate:0 8px}}
 @media(prefers-reduced-motion:reduce){.scroll{animation:none}}
+/* Celular: primero el título y el subtítulo, después la casa */
+@media(max-width:860px){.hero{row-gap:0!important}.htext{display:contents!important}.htext h1{order:1}.htext>p:not(.proof){order:2;margin-bottom:8px!important}#stage{order:3!important;margin-top:4px}.hero .hint{order:4!important;margin:-44px 0 20px!important}.htext .proof{order:5;margin-top:0!important}.htext .cta{order:6;margin-bottom:56px}}
+.proof b{flex:none;white-space:nowrap}
+/* Ajustes responsive */
+html,body{overflow-x:clip}
+@media(max-width:640px){nav a.logo i{display:none!important}nav a.logo svg.am{height:18px!important}nav .wrap{flex-wrap:nowrap!important;gap:6px}nav ul{gap:0!important}nav ul a{padding:8px 5px!important;font-size:13px!important;white-space:nowrap}nav ul a.cv{padding:8px 11px!important}}
+@media(max-width:374px){nav ul a{font-size:12px!important;padding:8px 4px!important}}
+@media(hover:none){.card .ph .steps{display:none!important}}
+@media(max-width:860px){#stage{order:2!important;margin-top:8px}.hero .htext{padding-top:24px}}
 .ph-top{margin-bottom:16px!important}
 /* Logo: amira en serif con terminales redondeadas */
 nav .logo{display:inline-flex!important;flex-direction:column;align-items:center;gap:5px;line-height:1}
