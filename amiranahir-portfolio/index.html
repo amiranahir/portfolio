@@ -86,7 +86,6 @@ nav ul a.cv:hover{background:var(--mag)}
   <div class="htext">
     <h1>Diseños que se entienden, se usan y se <em>encuentran.</em></h1>
     <p>Soy Amira, diseñadora UX/UI y gráfica en Buenos Aires.</p>
-    <p class="proof"><b>x2,4</b> visitantes únicos en el sitio de Agenda Ambiental, de un trimestre al siguiente</p>
     <div class="cta"><a class="btn solid mg" href="#proyectos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Ver mi trabajo</a><a class="tl" href="#contacto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>Escribime</a></div>
   </div>
   <div id="stage" role="img" aria-label="Ilustración 3D: una casita de muñecas abierta sobre una isla de nubes al atardecer, con cuatro habitaciones. Cada habitación lleva a una sección: Experiencia, Proyectos, Sobre mí y Contacto"></div>
@@ -622,6 +621,11 @@ form .btn{justify-self:start}
 /* Celular: primero el título y el subtítulo, después la casa */
 @media(max-width:860px){.hero{row-gap:0!important}.htext{display:contents!important}.htext h1{order:1}.htext>p:not(.proof){order:2;margin-bottom:8px!important}#stage{order:3!important;margin-top:4px}.hero .hint{order:4!important;margin:-44px 0 20px!important}.htext .proof{order:5;margin-top:0!important}.htext .cta{order:6;margin-bottom:56px}}
 .proof b{flex:none;white-space:nowrap}
+/* Celular: mismo aire entre secciones y entre carteles */
+@media(max-width:760px){#sobre-mi,#proyectos,#grafica{padding-top:56px!important;padding-bottom:56px!important}#experiencia{padding-top:56px!important}.path{padding-top:56px!important;padding-bottom:56px!important}#contacto{padding-top:56px!important;padding-bottom:126px!important}.wall{row-gap:48px!important}.path .wrap{gap:32px!important}}
+/* Los textos y botones del banner siempre por encima de la escena */
+.hero h1,.hero .htext>p,.hero .cta{position:relative;z-index:3}
+.mist{z-index:1!important}
 /* Ajustes responsive */
 html,body{overflow-x:clip}
 @media(max-width:640px){nav a.logo i{display:none!important}nav a.logo svg.am{height:18px!important}nav .wrap{flex-wrap:nowrap!important;gap:6px}nav ul{gap:0!important}nav ul a{padding:8px 5px!important;font-size:13px!important;white-space:nowrap}nav ul a.cv{padding:8px 11px!important}}
@@ -918,7 +922,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const bt=f.querySelecto
   if(!r.ok)throw 0;ok.textContent='¡Gracias! Tu mensaje llegó. Te respondo pronto.';f.reset()}
  catch(_){ok.textContent='No se pudo enviar. Probá de nuevo o escribime a amiranahir@gmail.com.'}
  finally{bt.disabled=false}});
-document.querySelectorAll('#cv,#revista').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+document.querySelectorAll('#revista').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 
 /* ---------- Filtro de proyectos ---------- */
 const tabs=document.getElementById('tabs'),gsub=document.getElementById('gsub');
@@ -1339,7 +1343,7 @@ if(c&&matchMedia('(hover:hover) and (pointer:fine)').matches){
  const mx=slow?gsap.quickTo(c,'x',{duration:.35,ease:'power3'}):v=>c.style.setProperty('--x',v),my=slow?gsap.quickTo(c,'y',{duration:.35,ease:'power3'}):null;
  addEventListener('pointermove',e=>{if(slow){mx(e.clientX);my(e.clientY)}else c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;c.style.opacity=e.target.closest('input,textarea')?0:1;c.classList.toggle('on-link',!!e.target.closest('a,button,canvas,.chip,.cmp,[role=button]'));
   /* bruma rosa sutil que queda por donde pasa */
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&Math.hypot(e.clientX-lx,e.clientY-ly)>22&&document.querySelectorAll('.mist').length<26){lx=e.clientX;ly=e.clientY;const m=document.createElement('span');m.className='mist';m.style.setProperty('--x',e.clientX+(Math.random()-.5)*10+'px');m.style.setProperty('--y',e.clientY+(Math.random()-.5)*10+'px');(document.querySelector('dialog[open]')||document.body).appendChild(m);m.addEventListener('animationend',()=>m.remove())}},{passive:true});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!e.target.closest('a,button,input,textarea,select,label,.btn,.tl,.cta,nav')&&Math.hypot(e.clientX-lx,e.clientY-ly)>22&&document.querySelectorAll('.mist').length<26){lx=e.clientX;ly=e.clientY;const m=document.createElement('span');m.className='mist';m.style.setProperty('--x',e.clientX+(Math.random()-.5)*10+'px');m.style.setProperty('--y',e.clientY+(Math.random()-.5)*10+'px');(document.querySelector('dialog[open]')||document.body).appendChild(m);m.addEventListener('animationend',()=>m.remove())}},{passive:true});
  /* los proyectos abiertos van por encima de todo: la nube viaja con ellos */
  const home=()=>{const d=document.querySelector('dialog[open]');(d||document.body).appendChild(c)};
  new MutationObserver(home).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
