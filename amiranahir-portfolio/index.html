@@ -45,8 +45,11 @@ nav ul a.cv:hover{background:var(--mag)}
     <li><a href="#sobre-mi">Sobre mí</a></li>
     <li><a href="#experiencia">Experiencia</a></li>
     <li><a href="#proyectos">Proyectos</a></li>
+    <li class="mob"><a href="#contacto">Contacto</a></li>
     <li><a class="cv" href="CV-Amira-Nahir-Medina.pdf" id="cv" download="CV-Amira-Nahir-Medina.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lg">Descarga mi </span>CV</a></li>
   </ul>
+  <a class="cvm" href="CV-Amira-Nahir-Medina.pdf" download="CV-Amira-Nahir-Medina.pdf" target="_blank" rel="noopener" aria-label="Descargar mi CV"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>CV</a>
+  <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
 </div></nav>
 
 <style>
@@ -664,6 +667,34 @@ form .btn{justify-self:start}
  .piece .cap b{font-size:15px!important;line-height:1.2!important}
  .piece .art{border-width:6px!important}
 }
+/* Tercera vuelta: menú hamburguesa, habitaciones con nombre, Mythos y aire bajo el subtítulo */
+.burger,nav li.mob,.rlabel,.cvm{display:none}
+.hero .htext>p:not(.proof){margin-bottom:56px!important}
+.myth h3{font-size:clamp(38px,5.4vw,64px)!important;line-height:1!important}
+@media(max-width:560px){
+ .hero .htext>p:not(.proof){margin-bottom:8px!important}
+ .myth h3{font-size:34px!important}
+ nav .wrap{position:relative;flex-wrap:nowrap!important;padding:6px 6px 6px 18px!important;min-height:52px!important}
+ nav .burger{display:grid;place-content:center;gap:5px;width:42px;height:42px;margin-left:auto;border:0;border-radius:50%;background:var(--cir);cursor:pointer;padding:0}
+ nav .burger i{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .3s,opacity .3s}
+ nav.open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+ nav.open .burger i:nth-child(2){opacity:0}
+ nav.open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ nav ul{display:none!important}
+ nav.open ul{display:flex!important;flex-direction:column;align-items:stretch;gap:2px!important;position:absolute;top:calc(100% + 10px);left:0;right:0;margin:0!important;padding:10px!important;background:rgba(252,250,254,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #fff;border-radius:26px;box-shadow:0 24px 50px -24px rgba(57,48,68,.45)}
+ nav.open ul li,nav.open ul li:has(a[href]){display:block!important}
+ nav.open ul a{display:flex!important;align-items:center;font-size:18px!important;padding:14px 18px!important;border-radius:16px}
+ nav.open ul a:not(.cv):active{background:#f1e9f6}
+ nav.open ul a:not(.cv)::after{display:none}
+ nav.open ul li:has(a.cv){display:none!important}
+ nav .cvm{display:inline-flex;align-items:center;gap:6px;margin-left:auto;height:42px;padding:0 16px;border-radius:99px;background:var(--cir);color:#fff;font:700 15px "DM Sans",sans-serif;text-decoration:none}
+ nav .burger{margin-left:6px!important;background:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(57,48,68,.18)}
+ nav .burger i{background:var(--cir)!important}
+}
+@media(hover:none){
+ .rlabel{display:block;position:absolute;z-index:4;left:0;top:0;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.9);background:var(--rc);color:var(--cir);font:700 12.5px/1 "DM Sans",sans-serif;padding:7px 12px;border-radius:99px;box-shadow:0 8px 18px -10px rgba(57,48,68,.45);white-space:nowrap;cursor:pointer;opacity:0;transition:opacity .6s}
+ .rlabel.on{opacity:1}
+}
 /* Ajustes responsive */
 html,body{overflow-x:clip}
 @media(max-width:640px){nav a.logo i{display:none!important}nav a.logo svg.am{height:18px!important}nav .wrap{flex-wrap:nowrap!important;gap:6px}nav ul{gap:0!important}nav ul a{padding:8px 5px!important;font-size:13px!important;white-space:nowrap}nav ul a.cv{padding:8px 11px!important}}
@@ -1094,6 +1125,8 @@ function buildScene(){
 
  /* interacción: al pasar por una habitación se ilumina y muestra a dónde lleva */
  const cv=renderer.domElement,tip=document.getElementById('roomtip');
+ const RC={'Experiencia':'#ece3f8','Proyectos':'#f9e0ee','Sobre mí':'#e0e6f8','Contacto':'#fbe6da'};
+ const LB=matchMedia('(hover:none)').matches?rooms.map(r=>{const b=document.createElement('button');b.type='button';b.className='rlabel';b.textContent=r.userData.label;b.style.setProperty('--rc',RC[r.userData.label]||'#f3ecf8');b.addEventListener('click',()=>goTo(r.userData.target));stage.parentNode.append(b);return b}):null;const lv=new T.Vector3();
  const ray=new T.Raycaster(),nd=new T.Vector2(),rv=new T.Vector3();let hov=null,tx=0,ty=0,px=0,py=0;
  const pick=ev=>{const r=cv.getBoundingClientRect();nd.set((ev.clientX-r.left)/r.width*2-1,-((ev.clientY-r.top)/r.height)*2+1);ray.setFromCamera(nd,cam);const h=ray.intersectObjects(rooms,true)[0];if(!h)return null;let o=h.object;while(o&&!rooms.includes(o))o=o.parent;return o};
  const onCat=ev=>{const r=cv.getBoundingClientRect();nd.set((ev.clientX-r.left)/r.width*2-1,-((ev.clientY-r.top)/r.height)*2+1);ray.setFromCamera(nd,cam);return ray.intersectObject(cat,true).length>0};
@@ -1125,6 +1158,7 @@ function buildScene(){
    tail.rotation.z=Math.sin(t*(ct.rest>0?6:3))*.3;head.rotation.z=ct.rest>0?Math.sin(t*2)*.1+.15:0}
   rooms.forEach(r=>{const u=r.userData;u.lift+=((r===hov?1:0)-u.lift)*.15;u.wallM.emissiveIntensity=u.lift*.35;r.position.z=u.lift*.12});
   if(hov){hov.getWorldPosition(rv);rv.y+=F*.95;rv.project(cam);tip.textContent='';tip.append(hov.userData.label+' ');const s=document.createElement('span');s.textContent='→';tip.append(s);tip.style.left=((rv.x+1)/2*VW+stage.offsetLeft)+'px';tip.style.top=((1-rv.y)/2*VH+stage.offsetTop)+'px';tip.style.opacity=1}else tip.style.opacity=0;
+  if(LB)rooms.forEach((r,i)=>{r.getWorldPosition(lv);lv.y+=F*.55;lv.project(cam);const b=LB[i];b.style.left=((lv.x+1)/2*VW+stage.offsetLeft)+'px';b.style.top=((1-lv.y)/2*VH+stage.offsetTop)+'px';b.classList.add('on')});
   renderer.render(scene,cam)};
  loop();
  return{};
@@ -1876,5 +1910,11 @@ const upd=()=>{const i=Math.max(0,Math.min(13,idx()));lab.textContent=(i===0?'Ta
 const go=d=>st.scrollTo({left:(idx()+d)*(st.clientWidth+12),behavior:'smooth'});
 p.addEventListener('click',()=>go(-1));n.addEventListener('click',()=>go(1));
 st.addEventListener('scroll',()=>{clearTimeout(st._t);st._t=setTimeout(upd,60)},{passive:true});upd()})()</script>
+<script>/* Menú hamburguesa en celular */(()=>{const nav=document.querySelector('nav[aria-label="Principal"]');if(!nav)return;const b=nav.querySelector('.burger');
+const set=o=>{nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')};
+b.addEventListener('click',e=>{e.stopPropagation();set(!nav.classList.contains('open'))});
+nav.querySelectorAll('ul a').forEach(a=>a.addEventListener('click',()=>set(false)));
+document.addEventListener('click',e=>{if(!nav.contains(e.target))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})()</script>
 </body>
 </html>
