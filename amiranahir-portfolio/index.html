@@ -640,6 +640,30 @@ form .btn{justify-self:start}
  .links a small{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding-left:34px}
  .laptop .base{margin:0 -3%!important}
 }
+/* Celular, segunda vuelta: botones, secciones, tendedero y revista de a una página */
+.mwrap,.mctl{display:none}
+@media(max-width:560px){
+ .htext .cta{justify-content:center!important;gap:18px!important;margin-bottom:56px!important;flex-wrap:wrap}
+ .hero .cta .btn{padding:0 22px!important;min-height:50px!important;font-size:16px!important}
+ .links a,#f{transform:none!important;opacity:1!important}
+ #fb,#fbw>.fctl:not(.mctl){display:none!important}
+ .mwrap{display:block;position:relative;width:100%}
+ .mstrip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;padding:4px 0 16px}
+ .mstrip::-webkit-scrollbar{display:none}
+ .mstrip img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:1;scroll-snap-align:center;border-radius:4px;background:#f5efe4;box-shadow:0 24px 40px -26px rgba(57,48,68,.55)}
+ .mwrap .mbadge{top:-34px!important;right:-6px!important}
+ .mwrap.open .mbadge{opacity:0;scale:.6}
+ .mctl{display:flex}
+}
+@media(max-width:760px){
+ .wall{grid-template-columns:1fr 1fr!important;max-width:none!important;gap:18px!important;row-gap:18px!important;padding-top:58px!important}
+ .wall .line{display:block!important}
+ .piece::after{display:block!important}
+ .piece .cap{margin-top:16px!important}
+ .piece .cap .k{font-size:11px!important}
+ .piece .cap b{font-size:15px!important;line-height:1.2!important}
+ .piece .art{border-width:6px!important}
+}
 /* Ajustes responsive */
 html,body{overflow-x:clip}
 @media(max-width:640px){nav a.logo i{display:none!important}nav a.logo svg.am{height:18px!important}nav .wrap{flex-wrap:nowrap!important;gap:6px}nav ul{gap:0!important}nav ul a{padding:8px 5px!important;font-size:13px!important;white-space:nowrap}nav ul a.cv{padding:8px 11px!important}}
@@ -1786,7 +1810,7 @@ const g=document.getElementById('grafica');if(!g)return;const wall=g.querySelect
 const ps=[...wall.querySelectorAll('.piece')];if(!ps.length)return;
 const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
 svg.setAttribute('class','line');svg.setAttribute('aria-hidden','true');svg.append(path);wall.prepend(svg);
-const mq=matchMedia('(max-width:760px)'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+const mq=matchMedia('(max-width:0px)'),rm=matchMedia('(prefers-reduced-motion: reduce)');
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),PIN=10;
 const S=ps.map(p=>{const r=parseFloat(p.style.getPropertyValue('--r'))||0;return{p,r,a:r,w:0,y:0,v:0,h:0,drag:false,moved:false}});
 let run=false,lastT=0,lastY=scrollY,vis=false;
@@ -1841,5 +1865,16 @@ g.style.setProperty('--i',k);g.style.setProperty('--d',(-((k*.73)%4)).toFixed(2)
 build();addEventListener('resize',build);addEventListener('load',build);
 const info=document.getElementById('fb-i');let tm;
 if(info)new MutationObserver(()=>{w.classList.remove('wave');void w.offsetWidth;w.classList.add('wave');clearTimeout(tm);tm=setTimeout(()=>w.classList.remove('wave'),2500)}).observe(info,{childList:true,characterData:true,subtree:true})})()</script>
+<script>/* Revista en celular: una página por pasada */(()=>{const fb=document.getElementById('fb');if(!fb)return;
+const wrap=document.createElement('div');wrap.className='mwrap';const st=document.createElement('div');st.className='mstrip';st.tabIndex=0;st.setAttribute('role','region');st.setAttribute('aria-label','Revista Mythos: deslizá para pasar las páginas');
+for(let i=1;i<=14;i++){const im=new Image();im.src='mythos/'+String(i).padStart(2,'0')+'.webp';im.alt='Revista Mythos, página '+i;im.width=1000;im.height=1000;im.loading=i<3?'eager':'lazy';st.append(im)}
+wrap.append(st);const b=fb.querySelector('.mbadge');if(b)wrap.append(b.cloneNode(true));
+const c=document.createElement('div');c.className='fctl mctl';c.innerHTML='<button type="button" aria-label="Página anterior">←</button><span aria-live="polite"></span><button type="button" aria-label="Página siguiente">→</button>';
+fb.after(wrap);wrap.after(c);const [p,lab,n]=c.children;
+const idx=()=>Math.round(st.scrollLeft/((st.clientWidth+12)||1));
+const upd=()=>{const i=Math.max(0,Math.min(13,idx()));lab.textContent=(i===0?'Tapa':i===13?'Contratapa':'Página '+(i+1))+' · '+(i+1)+' de 14';p.disabled=i===0;n.disabled=i===13;wrap.classList.toggle('open',i>0)};
+const go=d=>st.scrollTo({left:(idx()+d)*(st.clientWidth+12),behavior:'smooth'});
+p.addEventListener('click',()=>go(-1));n.addEventListener('click',()=>go(1));
+st.addEventListener('scroll',()=>{clearTimeout(st._t);st._t=setTimeout(upd,60)},{passive:true});upd()})()</script>
 </body>
 </html>
