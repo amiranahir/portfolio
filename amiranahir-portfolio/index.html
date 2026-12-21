@@ -626,6 +626,20 @@ form .btn{justify-self:start}
 /* Los textos y botones del banner siempre por encima de la escena */
 .hero h1,.hero .htext>p,.hero .cta{position:relative;z-index:3}
 .mist{z-index:1!important}
+/* Celular (iPhone): menú, títulos, contacto y laptop */
+@media(max-width:560px){
+ nav ul li:has(a[href="#sobre-mi"]),nav ul li:has(a[href="#experiencia"]){display:none!important}
+ nav .wrap{justify-content:space-between!important;padding-left:18px!important}
+ nav ul{gap:6px!important;margin-left:auto!important}nav ul a{font-size:14px!important;padding:8px 10px!important}
+ h2,.contact h2{font-size:34px!important}
+ h2 .dot{white-space:nowrap}
+ .htext .cta{margin-bottom:8px!important}
+ .contact .grid{gap:36px!important}
+ .links a{flex-direction:column;align-items:flex-start!important;justify-content:center;gap:2px!important;padding:12px 20px!important;min-height:0!important}
+ .links a .lk{font-size:17px}
+ .links a small{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding-left:34px}
+ .laptop .base{margin:0 -3%!important}
+}
 /* Ajustes responsive */
 html,body{overflow-x:clip}
 @media(max-width:640px){nav a.logo i{display:none!important}nav a.logo svg.am{height:18px!important}nav .wrap{flex-wrap:nowrap!important;gap:6px}nav ul{gap:0!important}nav ul a{padding:8px 5px!important;font-size:13px!important;white-space:nowrap}nav ul a.cv{padding:8px 11px!important}}
